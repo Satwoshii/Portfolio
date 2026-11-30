@@ -62,11 +62,11 @@ export const apiSamples = [
   },
 ]
 
-export const facts = [
-  ['Scale', 'Designed for 6 lab rooms of 30–40 PCs each'],
-  ['Backend', '78 PHP API routes on a local PHP and MariaDB server'],
-  ['Offline sync', '9 local SQLite tables in the Windows student app'],
-  ['Evaluation', '83 respondents (77 students, 4 teachers, 2 ITSO staff). Students rated it 4.51 on average (Excellent)'],
+export const stats = [
+  ['78', 'PHP API routes'],
+  ['9', 'local SQLite tables for offline sync'],
+  ['6', 'lab rooms it was designed for, 30–40 PCs each'],
+  ['4.51', 'average student rating (Excellent)'],
 ]
 
 export const skills = [

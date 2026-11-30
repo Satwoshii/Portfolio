@@ -8,7 +8,7 @@ export default function About() {
         {extras.photo && <img src={extras.photo} alt="Christian Fiel" />}
         <div>
           <p>
-            I’m Christian Fiel, a freelance full-stack developer and a fourth-year BSIT student
+            I’m Christian Fiel Valerio, a freelance full-stack developer and a fourth-year BSIT student
             in Mobile and Web Application at National University Clark in Mabalacat City.
           </p>
           <p>

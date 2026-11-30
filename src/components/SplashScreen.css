@@ -1,22 +1,22 @@
-.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#040d10;color:#e4f1f0;clip-path:inset(0 0 0 0);transition:clip-path .8s cubic-bezier(.76,0,.24,1)}
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#000;color:#f5f7f2;clip-path:inset(0 0 0 0);transition:clip-path .8s cubic-bezier(.76,0,.24,1)}
 .splash.leaving{clip-path:inset(0 0 100% 0)}
 
 .splash-glow{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.55}
-.splash-glow.one{top:-30vmax;left:-20vmax;background:radial-gradient(circle,#3dd6c6 0%,transparent 65%);animation:splash-drift-a 4s ease-in-out both}
-.splash-glow.two{bottom:-35vmax;right:-20vmax;background:radial-gradient(circle,#ffb020 0%,transparent 65%);animation:splash-drift-b 4s ease-in-out both}
+.splash-glow.one{top:-30vmax;left:-20vmax;background:radial-gradient(circle,#7dd3fc 0%,transparent 65%);animation:splash-drift-a 4s ease-in-out both}
+.splash-glow.two{bottom:-35vmax;right:-20vmax;background:radial-gradient(circle,#7c5cff 0%,transparent 65%);animation:splash-drift-b 4s ease-in-out both}
 .splash-grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle,#000 20%,transparent 75%)}
 
-.splash-words,.splash-title{grid-area:1/1;position:relative;text-align:center;padding:0 16px;font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;font-weight:800}
+.splash-words,.splash-title{grid-area:1/1;position:relative;text-align:center;padding:0 16px;font-family:"Archivo Variable",system-ui,sans-serif;font-weight:850;font-stretch:112%;text-transform:uppercase}
 .splash-words{display:grid}
-.splash-words span{grid-area:1/1;font-size:clamp(3rem,13vw,9rem);letter-spacing:-.04em;line-height:1;opacity:0;animation:splash-word .55s cubic-bezier(.2,.7,.2,1) both}
+.splash-words span{grid-area:1/1;font-size:clamp(2.4rem,11vw,8rem);letter-spacing:-.04em;line-height:1;opacity:0;animation:splash-word .55s cubic-bezier(.2,.7,.2,1) both}
 
-.splash-name{margin:0;max-width:none;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.28em;font-size:clamp(2.8rem,10vw,7rem);letter-spacing:-.035em;line-height:1.1}
+.splash-name{margin:0;max-width:none;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.28em;font-size:clamp(2.2rem,8vw,6rem);letter-spacing:-.035em;line-height:1.1}
 .splash-part{display:flex}
 .splash-part span{display:inline-block;opacity:0;animation:splash-letter .6s cubic-bezier(.2,.8,.2,1) both}
-.splash-role{margin:12px auto 0;max-width:none;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:400;font-size:clamp(.75rem,2.6vw,1rem);letter-spacing:.18em;text-transform:uppercase;color:#3dd6c6;opacity:0;animation:splash-up .6s ease 2.45s both}
+.splash-role{margin:12px auto 0;max-width:none;font-family:"JetBrains Mono Variable",ui-monospace,monospace;font-weight:400;font-size:clamp(.75rem,2.6vw,1rem);letter-spacing:.18em;text-transform:uppercase;color:#7dd3fc;opacity:0;animation:splash-up .6s ease 2.45s both}
 
-.splash-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#3dd6c6,#ffb020);transform-origin:left;animation:splash-load 3.2s cubic-bezier(.6,0,.3,1) both}
-.splash-skip{position:absolute;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);font:inherit;font-size:.85rem;color:#e4f1f0;background:#ffffff12;border:1px solid #ffffff33;border-radius:99px;padding:8px 16px;cursor:pointer}
+.splash-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#7dd3fc,#7c5cff);transform-origin:left;animation:splash-load 3.2s cubic-bezier(.6,0,.3,1) both}
+.splash-skip{position:absolute;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);font:inherit;font-size:.85rem;color:#f5f7f2;background:#ffffff12;border:1px solid #ffffff33;border-radius:99px;padding:8px 16px;cursor:pointer}
 
 @keyframes splash-word{
   0%{opacity:0;transform:scale(1.5);filter:blur(24px)}

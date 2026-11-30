@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import SplashScreen from './components/SplashScreen.jsx'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
+import Marquee from './components/Marquee.jsx'
 import About from './components/About.jsx'
 import Projects from './components/Projects.jsx'
 import Footer from './components/Footer.jsx'
@@ -40,6 +41,7 @@ export default function App() {
         <Navbar />
         <main id="top">
           <Hero />
+          <Marquee />
           <About />
           <Syswatch />
           <Projects />

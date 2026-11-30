@@ -16,7 +16,7 @@ export default function Navbar() {
   return (
     <div className="topbar" onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
       <div className="bar">
-        <a className="brand" href="#top">Christian Fiel</a>
+        <a className="brand" href="#top">Christian Fiel Valerio</a>
         <nav>
           <button
             className="menu-btn"

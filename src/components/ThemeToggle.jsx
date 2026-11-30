@@ -1,11 +1,11 @@
 import { useLayoutEffect, useState } from 'react'
 
-// null means "follow the device setting"
+// Dark is the default look. A saved choice wins.
 function readSavedTheme() {
   try {
-    return localStorage.getItem('theme')
+    return localStorage.getItem('theme') ?? 'dark'
   } catch {
-    return null
+    return 'dark'
   }
 }
 
@@ -13,7 +13,6 @@ export default function ThemeToggle() {
   const [theme, setTheme] = useState(readSavedTheme)
 
   useLayoutEffect(() => {
-    if (!theme) return
     document.documentElement.setAttribute('data-theme', theme)
     try {
       localStorage.setItem('theme', theme)
@@ -23,9 +22,7 @@ export default function ThemeToggle() {
   }, [theme])
 
   function toggle() {
-    const current =
-      theme ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-    setTheme(current === 'dark' ? 'light' : 'dark')
+    setTheme(theme === 'dark' ? 'light' : 'dark')
   }
 
   return (

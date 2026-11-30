@@ -1,6 +1,5 @@
-import { Fragment } from 'react'
 import ArchitectureDiagram from './ArchitectureDiagram.jsx'
-import { facts } from '../data/portfolio.js'
+import { stats } from '../data/portfolio.js'
 
 export default function Syswatch() {
   return (
@@ -12,14 +11,17 @@ export default function Syswatch() {
         computers across six lab rooms. I was the backend and database developer on a team of five.
       </p>
       <ArchitectureDiagram />
-      <dl className="facts">
-        {facts.map(([term, detail]) => (
-          <Fragment key={term}>
-            <dt>{term}</dt>
-            <dd>{detail}</dd>
-          </Fragment>
+      <ul className="stats">
+        {stats.map(([value, label]) => (
+          <li className="tile" key={label}>
+            <strong>{value}</strong>
+            <span>{label}</span>
+          </li>
         ))}
-      </dl>
+      </ul>
+      <p className="eval">
+        Evaluated by 83 respondents: 77 students, 4 teachers and 2 ITSO staff.
+      </p>
     </section>
   )
 }

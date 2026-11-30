@@ -4,16 +4,14 @@ export default function Skills() {
   return (
     <section id="skills">
       <h2>Skills</h2>
-      <table className="table">
-        <tbody>
-          {skills.map(([name, use]) => (
-            <tr key={name}>
-              <th scope="row">{name}</th>
-              <td>{use}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <ul className="bento">
+        {skills.map(([name, use]) => (
+          <li className="tile" key={name}>
+            <h3>{name}</h3>
+            <p>{use}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
