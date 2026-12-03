@@ -11,19 +11,24 @@ export default function Contact() {
   }
 
   return (
-    <section className="contact" id="contact">
-      <h2>Let’s talk about your project</h2>
-      <p>
-        Tell me what you need built. Email me at{' '}
-        <a href={`mailto:${contact.email}`}>{contact.email}</a> or see my work on{' '}
-        <a href={contact.github}>GitHub</a>.
-      </p>
-      <form className="form" onSubmit={handleSubmit}>
-        <label>Your name<input name="name" autoComplete="name" required /></label>
-        <label>Message<textarea name="message" rows="5" required /></label>
-        <button type="submit">Open email draft</button>
-        <small>This opens your email app. Nothing is sent until you press send there.</small>
-      </form>
+    <section className="wrap contact" id="contact">
+      <div className="contact-box reveal">
+        <div className="contact-text">
+          <h2>Let’s talk about your project</h2>
+          <p>Tell me what you need built.</p>
+          <p>
+            Email: <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <br />
+            GitHub: <a href={contact.github} target="_blank" rel="noreferrer">{contact.github.replace('https://', '')}</a>
+          </p>
+        </div>
+        <form className="form" onSubmit={handleSubmit}>
+          <label>Your name<input name="name" autoComplete="name" required /></label>
+          <label>Message<textarea name="message" rows="4" required /></label>
+          <button type="submit">Open email draft</button>
+          <small>This opens your email app. Nothing is sent until you press send there.</small>
+        </form>
+      </div>
     </section>
   )
 }

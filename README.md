@@ -8,7 +8,7 @@ Requires Node.js 20.19+ or 22.12+.
     npm run preview   # check the production build
 
 ## Before publishing
-Replace the placeholder email and GitHub link in `src/data/portfolio.js`.
+Replace the placeholder email in `src/data/portfolio.js`.
 
 Optional: add `resume.pdf` or `photo.jpg` to `public/`, then set them in `extras` in the same file.
 
@@ -28,6 +28,6 @@ Optional: add `resume.pdf` or `photo.jpg` to `public/`, then set them in `extras
 On Vercel or Netlify instead: import the repository, build command `npm run build`, output folder `dist`.
 
 ## Where things are
-- `src/data/portfolio.js` — contact info, API samples, facts, skills, credentials
+- `src/data/portfolio.js` — contact info, projects, API samples, facts, skills, tools, credentials
 - `src/components/` — one file per part of the page (other text lives here)
-- `src/index.css` — all styles and theme colors
+- `src/index.css` — all styles, colors and animations

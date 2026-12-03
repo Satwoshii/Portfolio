@@ -1,4 +1,4 @@
-const tools = ['React', 'Flutter', 'Expo', 'JavaScript', 'PHP', 'Java', 'Kotlin', 'Python', 'C++', 'C#', 'MariaDB', 'SQLite', 'Firebase', 'MongoDB']
+import { tools } from '../data/portfolio.js'
 
 export default function Marquee() {
   // The list is drawn twice so the loop has no gap. Screen readers hear it once.

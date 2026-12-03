@@ -6,8 +6,6 @@ import Marquee from './components/Marquee.jsx'
 import About from './components/About.jsx'
 import Projects from './components/Projects.jsx'
 import Footer from './components/Footer.jsx'
-import Syswatch from './components/Syswatch.jsx'
-import Skills from './components/Skills.jsx'
 import Credentials from './components/Credentials.jsx'
 import Contact from './components/Contact.jsx'
 
@@ -42,10 +40,8 @@ export default function App() {
         <main id="top">
           <Hero />
           <Marquee />
-          <About />
-          <Syswatch />
           <Projects />
-          <Skills />
+          <About />
           <Credentials />
           <Contact />
         </main>
