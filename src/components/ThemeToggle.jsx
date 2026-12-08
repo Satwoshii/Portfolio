@@ -1,11 +1,11 @@
 import { useLayoutEffect, useState } from 'react'
 
-// Dark is the default look. A saved choice wins.
+// Follows the system setting. A saved choice wins.
 function readSavedTheme() {
   try {
-    return localStorage.getItem('theme') ?? 'dark'
+    return localStorage.getItem('theme') ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
   } catch {
-    return 'dark'
+    return 'light'
   }
 }
 
@@ -26,8 +26,8 @@ export default function ThemeToggle() {
   }
 
   return (
-    <button className="toggle" type="button" onClick={toggle} aria-label="Switch color theme">
-      ◐
+    <button className="toggle" type="button" onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
+      {theme === 'dark' ? '☀' : '☾'}
     </button>
   )
 }

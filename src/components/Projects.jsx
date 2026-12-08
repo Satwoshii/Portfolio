@@ -1,4 +1,4 @@
-import { featured, projects, stats } from '../data/portfolio.js'
+import { featured, projects } from '../data/portfolio.js'
 import { ArchitectureCover, Cover } from './Covers.jsx'
 
 function ProjectLink({ href }) {
@@ -15,18 +15,18 @@ export default function Projects() {
           <p>A capstone system, the version that came before it, and the site you are reading.</p>
         </div>
 
-        <article className="card featured reveal">
-          <ArchitectureCover />
-          <div className="featured-text">
-            <span className="role">{featured.role}</span>
-            <h3>{featured.title}</h3>
-            <p>{featured.summary}</p>
-            <ul className="tags">{featured.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-            <ProjectLink href={featured.link} />
-          </div>
-        </article>
-
         <div className="cards">
+          <article className="card reveal">
+            <ArchitectureCover />
+            <div className="card-text">
+              <span className="role">{featured.role}</span>
+              <h3>{featured.title}</h3>
+              <p>{featured.summary}</p>
+              <ul className="tags">{featured.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+              <ProjectLink href={featured.link} />
+            </div>
+          </article>
+
           {projects.map((project) => (
             <article className="card reveal" key={project.title}>
               <Cover project={project} />
@@ -37,6 +37,7 @@ export default function Projects() {
               </div>
             </article>
           ))}
+
           <article className="card invite reveal">
             <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
               <circle cx="24" cy="24" r="23" />
@@ -47,12 +48,6 @@ export default function Projects() {
             <a className="more" href="#contact">Tell me what you need</a>
           </article>
         </div>
-
-        <ul className="stats">
-          {stats.map(([value, label]) => (
-            <li key={label}><strong>{value}</strong><span>{label}</span></li>
-          ))}
-        </ul>
       </div>
     </section>
   )

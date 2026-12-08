@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import './SplashScreen.css'
 
 const words = ['Web.', 'Mobile.', 'Backend.']
-const INTRO_MS = 3200 // keep in step with the timings in SplashScreen.css
+const INTRO_MS = 5200 // keep in step with the timings in SplashScreen.css
 const EXIT_MS = 800
 
 export default function SplashScreen({ onDone }) {
@@ -41,7 +41,7 @@ export default function SplashScreen({ onDone }) {
 
       <div className="splash-words" aria-hidden="true">
         {words.map((word, i) => (
-          <span key={word} style={{ animationDelay: `${i * 0.55}s` }}>{word}</span>
+          <span key={word} style={{ animationDelay: `${i * 0.9}s` }}>{word}</span>
         ))}
       </div>
 
@@ -50,7 +50,7 @@ export default function SplashScreen({ onDone }) {
           {['Christian', 'Fiel'].map((part, p) => (
             <span className="splash-part" key={part} aria-hidden="true">
               {[...part].map((letter, i) => (
-                <span key={i} style={{ animationDelay: `${1.7 + (p * 9 + i) * 0.04}s` }}>
+                <span key={i} style={{ animationDelay: `${2.8 + (p * 9 + i) * 0.05}s` }}>
                   {letter}
                 </span>
               ))}

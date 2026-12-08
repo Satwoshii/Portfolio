@@ -1,6 +1,19 @@
+import { useState } from 'react'
 import { contact } from '../data/portfolio.js'
 
 export default function Contact() {
+  const [copied, setCopied] = useState(false)
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(contact.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // clipboard blocked: the mailto link still works
+    }
+  }
+
   // No backend needed: the form opens the visitor's email app with a draft.
   function handleSubmit(event) {
     event.preventDefault()
@@ -18,6 +31,8 @@ export default function Contact() {
           <p>Tell me what you need built.</p>
           <p>
             Email: <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <button className="copy" type="button" onClick={copyEmail}>{copied ? 'Copied!' : 'Copy'}</button>
+            <span className="sr-only" role="status">{copied ? 'Email copied to clipboard' : ''}</span>
             <br />
             GitHub: <a href={contact.github} target="_blank" rel="noreferrer">{contact.github.replace('https://', '')}</a>
           </p>
