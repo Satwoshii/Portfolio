@@ -1,7 +1,9 @@
 // Edit your details here. The components read from this file.
 export const contact = {
-  email: 'your-email@example.com', // TODO: replace
+  email: 'fielvalerio18@gmail.com',
   github: 'https://github.com/Satwoshii',
+  // Public Web3Forms access key (safe to commit). If emptied, the form falls back to opening the visitor's email app.
+  formKey: '10cd3b89-7a7b-4df4-9e61-c99c4e89c2d8',
 }
 
 // Optional extras. Leave as '' to hide them.

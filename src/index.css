@@ -254,3 +254,9 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--blue-so
 .card-text{flex:1;padding:28px 30px 32px}
 .card-text .more{margin-top:auto;padding-top:6px}
 @media (max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- working contact form ---- */
+.form button{color:#0b1620}
+.form button:disabled{opacity:.65;cursor:wait;translate:none;box-shadow:none}
+.ok-msg{color:var(--link);font-weight:600}
+.err-msg{color:#e5484d;font-weight:600}
