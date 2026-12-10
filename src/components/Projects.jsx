@@ -1,39 +1,66 @@
+import { useState } from 'react'
 import { featured, projects } from '../data/portfolio.js'
 import { ArchitectureCover, Cover } from './Covers.jsx'
+import ProjectModal from './ProjectModal.jsx'
 
-function ProjectLink({ href }) {
-  if (!href) return null
-  return <a className="more" href={href} target="_blank" rel="noreferrer">View project</a>
+const featuredProject = { ...featured, isFeatured: true }
+
+// The title is a real <button>; its ::after stretches over the whole card,
+// so clicking anywhere on the card opens the details (and it works by keyboard).
+function CardTitle({ project, onOpen }) {
+  return (
+    <h3>
+      <button type="button" className="card-open" onClick={() => onOpen(project)} aria-haspopup="dialog">
+        {project.title}
+      </button>
+    </h3>
+  )
+}
+
+function CardFooter({ project }) {
+  return (
+    <div className="card-foot">
+      <span className="details-hint" aria-hidden="true">
+        View details
+        <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+      </span>
+      {project.link && (
+        <a className="more" href={project.link} target="_blank" rel="noreferrer">View project</a>
+      )}
+    </div>
+  )
 }
 
 export default function Projects() {
+  const [open, setOpen] = useState(null)
+
   return (
     <section className="ruled" id="work">
       <div className="wrap section stack">
         <div className="section-head">
           <h2 className="reveal">Selected work</h2>
-          <p>A capstone system, the version that came before it, and the site you are reading.</p>
+          <p>A capstone system, the version that came before it, and the site you are reading. Click a project for the full story.</p>
         </div>
 
         <div className="cards">
-          <article className="card reveal">
+          <article className="card clickable reveal">
             <ArchitectureCover />
             <div className="card-text">
               <span className="role">{featured.role}</span>
-              <h3>{featured.title}</h3>
+              <CardTitle project={featuredProject} onOpen={setOpen} />
               <p>{featured.summary}</p>
               <ul className="tags">{featured.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-              <ProjectLink href={featured.link} />
+              <CardFooter project={featured} />
             </div>
           </article>
 
           {projects.map((project) => (
-            <article className="card reveal" key={project.title}>
+            <article className="card clickable reveal" key={project.title}>
               <Cover project={project} />
               <div className="card-text">
-                <h3>{project.title}</h3>
+                <CardTitle project={project} onOpen={setOpen} />
                 <p>{project.summary}</p>
-                <ProjectLink href={project.link} />
+                <CardFooter project={project} />
               </div>
             </article>
           ))}
@@ -49,6 +76,8 @@ export default function Projects() {
           </article>
         </div>
       </div>
+
+      <ProjectModal project={open} onClose={() => setOpen(null)} />
     </section>
   )
 }

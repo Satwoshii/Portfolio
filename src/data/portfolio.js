@@ -15,12 +15,81 @@ export const extras = {
 // To add a project, copy one block.
 // cover: 'sync' or 'site' picks a drawn cover. Or use image: 'shot.png' (file in public/).
 // Add link: 'https://...' to show a link.
+// details: what the pop-up shows when someone clicks the card. Every field is optional.
 export const featured = {
   role: 'Capstone, backend and database developer',
   title: 'Syswatch: lab monitoring that keeps working offline',
-  summary: 'Helps the IT Support Office monitor and report on computers across six lab rooms. I designed the schema and the API, and handled sync between the desktop client and the server.',
+  summary: 'Helps the IT Services Office at National University Clark monitor and report on computers across six lab rooms. I designed the schema and the API, and handled sync between the desktop client and the server.',
   tags: ['PHP', 'MariaDB', 'SQLite', 'Flutter'],
   link: '',
+  details: {
+    demo: ['syswatch', 'errors'], // interactive demos shown in the pop-up
+    tags: ['Flutter / Dart', 'PHP', 'MariaDB', 'SQLite', 'Apache (XAMPP)', 'PowerShell / WMI'],
+    stats: [
+      ['4', 'connected apps: student, teacher, admin and mobile'],
+      ['78', 'PHP API routes'],
+      ['9', 'local SQLite tables for offline sync'],
+      ['4.51', 'average student rating (Excellent)'],
+    ],
+    sections: [
+      {
+        heading: 'Overview',
+        text: 'Syswatch is a monitoring, management and fault detection system for the computer labs at National University Clark. It gives the Information Technology Services Office (ITSO), teachers and students one place to check workstation health, report problems and follow repairs, all running on a local server inside the school network instead of a public cloud.',
+      },
+      {
+        heading: 'The problem',
+        text: 'Lab management relied on walking around, checking each PC by hand and hearing about broken equipment by word of mouth. Syswatch replaces each of those steps:',
+        compare: [
+          ['Manual computer inspection', 'Automated workstation monitoring'],
+          ['Problems noticed late', 'Automatic fault detection'],
+          ['Verbal reports of damage', 'Desktop and mobile reporting with photos'],
+          ['Unorganized repair records', 'Tracked repair status'],
+          ['Usage written down by hand', 'Recorded student and teacher sessions'],
+        ],
+      },
+      {
+        heading: 'Four apps, one backend',
+        cards: [
+          ['Student PC app', 'Checks the PC’s hardware before the student signs in, records the session, then keeps monitoring in the background.'],
+          ['Staff/Admin app', 'ITSO’s dashboard for workstations, rooms, users, incident reports, repairs and maintenance.'],
+          ['Teacher app', 'Records teacher sessions and lets teachers report damaged or faulty workstations.'],
+          ['Mobile app', 'Android reporting with email OTP verification, photo evidence and report status tracking.'],
+        ],
+      },
+      {
+        heading: 'Fault detection',
+        text: 'The student app reads the CPU, RAM, disk, keyboard, mouse, monitor and network connection through PowerShell and WMI, then sorts any problem by severity.',
+        levels: [
+          ['Minor', 'warn', 'Keyboard or mouse', 'Yellow warning, the student can keep working'],
+          ['High', 'bad', 'Ethernet or LAN failure', 'Marked PC BROKEN'],
+          ['Critical', 'bad', 'CPU, RAM or disk', 'Marked PC BROKEN'],
+        ],
+        note: 'A broken PC tells the student to use another workstation and contact ITSO. The app avoids duplicate reports and records when a fault recovers, for example when a keyboard is plugged back in.',
+      },
+      {
+        heading: 'Repair tracking',
+        text: 'Every report, whether detected automatically or submitted by a person, moves through the same workflow in the admin app:',
+        steps: ['Open', 'Acknowledged', 'In progress', 'Waiting', 'Resolved', 'Closed'],
+      },
+      {
+        heading: 'My part',
+        points: [
+          'Designed the MariaDB schema for users, rooms, workstations, sessions, hardware checks, faults, incident reports, repairs and maintenance.',
+          'Built the PHP API that all four apps share: 78 routes, including email OTP verification and photo uploads.',
+          'Handled offline sync: the desktop app keeps 9 SQLite tables locally and syncs them with the server when the connection comes back.',
+          'Set up the local deployment, with Apache and MariaDB running through XAMPP on a central server in the lab network.',
+        ],
+      },
+      {
+        heading: 'Limits',
+        text: 'Live updates depend on the central server and the lab network. While the connection is down, the desktop app keeps records locally and syncs them later. Hardware checks can only see what Windows reports, so Syswatch helps with inspection but does not replace it.',
+      },
+      {
+        heading: 'Result',
+        text: 'Students rated the system 4.51 on average, which falls in the Excellent range.',
+      },
+    ],
+  },
 }
 
 export const projects = [
@@ -30,6 +99,27 @@ export const projects = [
     cover: 'sync',
     image: '',
     link: '',
+    tags: ['Flutter', 'Firebase'],
+    details: {
+      year: 'Earlier version',
+      sections: [
+        {
+          heading: 'What it was',
+          text: 'The first build of the lab system, using Flutter for the app and Firebase for data and sign-in.',
+        },
+        {
+          heading: 'Why it was rebuilt',
+          text: 'The lab needed to work without depending on an outside cloud service and to keep running when the connection dropped. That led to the self-hosted PHP and MariaDB backend, with SQLite on the desktop client for offline use.',
+        },
+        {
+          heading: 'What I took from it',
+          points: [
+            'Firebase is quick to start with, but the data model and the hosting are decided for you.',
+            'Owning the schema and the API made offline sync and reporting much easier to control.',
+          ],
+        },
+      ],
+    },
   },
   {
     title: 'This portfolio',
@@ -37,6 +127,25 @@ export const projects = [
     cover: 'site',
     image: '',
     link: 'https://github.com/Satwoshii/Portfolio',
+    tags: ['React', 'Vite', 'CSS', 'GitHub Pages'],
+    details: {
+      year: '2026',
+      sections: [
+        {
+          heading: 'What it is',
+          text: 'A single-page portfolio built with React and Vite and deployed to GitHub Pages.',
+        },
+        {
+          heading: 'Features',
+          points: [
+            'An animated splash intro that plays once per visit and is skipped for people who prefer reduced motion.',
+            'Light and dark themes that follow the system setting and remember the visitor’s choice.',
+            'A working contact form that sends messages through Web3Forms, with an email fallback.',
+            'All content lives in one data file, so adding a project means copying one block.',
+          ],
+        },
+      ],
+    },
   },
 ]
 

@@ -13,11 +13,11 @@ export function ArchitectureCover() {
     <div
       className="arch"
       role="img"
-      aria-label="A Flutter mobile app and a Windows student app with a local SQLite store connect to a PHP API backed by MariaDB."
+      aria-label="A Flutter mobile app and Flutter desktop apps for students, teachers and admins, with a local SQLite store, connect to a PHP API backed by MariaDB."
     >
       <div className="arch-clients">
         <div className="node"><b>Mobile app</b><span>Flutter</span></div>
-        <div className="node"><b>Windows student app</b><span>SQLite, 9 local tables</span></div>
+        <div className="node"><b>Desktop apps</b><span>Student, teacher, admin · SQLite</span></div>
       </div>
       <Arrow />
       <div className="node core"><b>PHP API</b><span>78 routes</span></div>
