@@ -46,8 +46,8 @@ export default function SplashScreen({ onDone }) {
       </div>
 
       <div className="splash-title">
-        <p className="splash-name" aria-label="Christian Fiel">
-          {['Christian', 'Fiel'].map((part, p) => (
+        <p className="splash-name" aria-label="Fiel Valerio">
+          {['Fiel', 'Valerio'].map((part, p) => (
             <span className="splash-part" key={part} aria-hidden="true">
               {[...part].map((letter, i) => (
                 <span key={i} style={{ animationDelay: `${2.8 + (p * 9 + i) * 0.05}s` }}>
