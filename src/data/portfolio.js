@@ -52,7 +52,7 @@ export const featured = {
         cards: [
           ['Student PC app', 'Checks the PC’s hardware before the student signs in, records the session, then keeps monitoring in the background.'],
           ['Staff/Admin app', 'ITSO’s dashboard for workstations, rooms, users, incident reports, repairs and maintenance.'],
-          ['Teacher app', 'Records teacher sessions and lets teachers report damaged or faulty workstations.'],
+          ['Teacher app', 'Records teacher sessions, lets teachers report faulty workstations, forward reports to ITSO and approve or reopen repairs.'],
           ['Mobile app', 'Android reporting with email OTP verification, photo evidence and report status tracking.'],
         ],
       },
@@ -60,16 +60,16 @@ export const featured = {
         heading: 'Fault detection',
         text: 'The student app reads the CPU, RAM, disk, keyboard, mouse, monitor and network connection through PowerShell and WMI, then sorts any problem by severity.',
         levels: [
-          ['Minor', 'warn', 'Keyboard or mouse', 'Yellow warning, the student can keep working'],
-          ['High', 'bad', 'Ethernet or LAN failure', 'Marked PC BROKEN'],
-          ['Critical', 'bad', 'CPU, RAM or disk', 'Marked PC BROKEN'],
+          ['Minor', 'warn', 'Keyboard, mouse, monitor or Ethernet', 'Yellow warning, the student can keep working'],
+          ['Critical', 'bad', 'CPU, RAM, disk or storage', 'Marked PC BROKEN'],
         ],
-        note: 'A broken PC tells the student to use another workstation and contact ITSO. The app avoids duplicate reports and records when a fault recovers, for example when a keyboard is plugged back in.',
+        note: 'A broken PC tells the student to use another workstation and contact ITSO. Losing the Ethernet connection only raises a warning, so a loose cable never ends a session. The app avoids duplicate reports and records when a fault recovers, for example when a keyboard is plugged back in.',
       },
       {
         heading: 'Repair tracking',
-        text: 'Every report, whether detected automatically or submitted by a person, moves through the same workflow in the admin app:',
-        steps: ['Open', 'Acknowledged', 'In progress', 'Waiting', 'Resolved', 'Closed'],
+        text: 'Reports found by a PC wait for a teacher to forward them to ITSO, while reports from the mobile app go straight to ITSO. ITSO then works through a first-come, first-served queue, and the teacher has to confirm every repair:',
+        steps: ['Reported', 'Sent to ITSO', 'In repair', 'Awaiting teacher approval', 'Resolved'],
+        note: 'If the teacher finds the PC still damaged, the report is reopened and goes to the end of the ITSO queue.',
       },
       {
         heading: 'My part',

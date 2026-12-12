@@ -7,12 +7,12 @@ const DEMOS = {
   syswatch: {
     Component: SyswatchDemo,
     heading: 'Try it: the monitoring side',
-    intro: 'A simulation with made-up data, since the real system runs on the lab’s own server. Turn on the PC, break a part, then fix it from the admin side. Take the server offline to see reports wait in SQLite and sync later.',
+    intro: 'A simulation with made-up data, since the real system runs on the lab’s own server. Turn on the PC and break a part. Then play the teacher and ITSO: forward the report, accept it from the queue, mark it repaired and approve it. Take the server offline to see reports wait in SQLite and sync later.',
   },
   errors: {
     Component: ErrorDemo,
     heading: 'Try it: the error side',
-    intro: 'The mobile app’s sign-in and report flow, with the real validation messages, limits and API routes. Try to break it: bad input is caught in the app, the API answers with a clear message, and a server that is down, slow or throwing PHP warnings never crashes the app.',
+    intro: 'The mobile app’s sign-in and report flow, with the real validation messages, limits and server replies. Try to break it: bad input is caught in the app, the API answers with a clear message, and a server that is down, slow or returning broken output never crashes the app.',
   },
 }
 

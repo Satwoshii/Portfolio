@@ -365,8 +365,8 @@ html:has(dialog.project-modal[open]){overflow:hidden}
 .demo-btn,.demo-chips button,.demo-report button{font:600 .85rem "Figtree Variable",system-ui,sans-serif;cursor:pointer;border-radius:99px;transition:background .2s,border-color .2s,color .2s}
 .demo-btn{border:0;background:var(--blue);color:#0b1620;padding:10px 22px;font-size:.92rem}
 .demo-btn:hover{filter:brightness(1.05)}
-.demo-msg{display:flex;flex-direction:column;gap:4px;max-width:28ch}
-.demo-msg b{font:700 1.15rem var(--display);color:var(--ink)}
+.demo-msg{display:flex;flex-direction:column;gap:4px;max-width:34ch}
+.demo-msg b{font:700 1.15rem var(--display);color:var(--ink)}.demo-msg .demo-tip{display:block;font-size:.76rem;color:var(--muted);margin-top:2px}
 .demo-msg.ok b{color:#15803d}.demo-msg.warn b{color:#a16207}.demo-msg.bad b{color:#dc2626;font-size:1.5rem;letter-spacing:.02em}
 :root[data-theme="dark"] .demo-msg.ok b{color:#4ade80}
 :root[data-theme="dark"] .demo-msg.warn b{color:#fcd34d}
@@ -384,7 +384,7 @@ html:has(dialog.project-modal[open]){overflow:hidden}
 :root[data-theme="dark"] .demo-checks .fail.minor em{color:#fcd34d}
 :root[data-theme="dark"] .demo-checks .fail:not(.minor) em{color:#f87171}
 .demo-admin{padding:12px;display:flex;flex-direction:column;gap:10px}
-.demo-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.demo-counts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .demo-counts li{background:var(--tint);border-radius:8px;padding:6px 8px;font-size:.72rem;color:var(--muted);display:flex;flex-direction:column}
 .demo-counts strong{font:700 1.2rem/1.1 var(--display);color:var(--ink)}
 .demo-counts .warn strong{color:#ca8a04}.demo-counts .bad strong{color:#dc2626}
@@ -398,7 +398,7 @@ html:has(dialog.project-modal[open]){overflow:hidden}
 .demo-reports{display:flex;flex-direction:column;gap:6px}
 .demo-empty{font-size:.8rem;color:var(--muted)}
 .demo-report{display:flex;flex-direction:column;gap:4px;padding:7px 9px;border:1px solid var(--rule);border-radius:8px;font-size:.8rem;animation:demo-in .3s ease}
-.demo-report>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.demo-report>div{display:flex;justify-content:space-between;align-items:center;gap:6px 8px;flex-wrap:wrap}.demo-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .demo-report .pm-badge{font-size:.68rem;padding:1px 8px;text-transform:capitalize}
 .demo-status{color:var(--muted)}
 .demo-report button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:2px 10px;font-size:.75rem}
@@ -439,7 +439,7 @@ html:has(dialog.project-modal[open]){overflow:hidden}
 .err-body .demo-btn:disabled{opacity:.6;cursor:wait}
 .err-field{color:#dc2626;font-size:.75rem;font-weight:600;margin-top:-4px}
 :root[data-theme="dark"] .err-field{color:#f87171}
-.err-links{display:flex;justify-content:space-between;gap:8px}
+.err-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 8px}
 .err-links button{all:unset;cursor:pointer;font-size:.75rem;font-weight:600;color:var(--link)}
 .err-links button:disabled{opacity:.45;cursor:default}
 .err-links button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
@@ -483,5 +483,5 @@ html:has(dialog.project-modal[open]){overflow:hidden}
 .err-response .demo-bar span{font-family:ui-monospace,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .err-list code{min-width:58px;text-align:center}
 .demo-chips .mode[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.demo-chips .mode.offline[aria-pressed="true"],.demo-chips .mode.broken[aria-pressed="true"]{background:#fecaca;border-color:#ef4444;color:#7f1d1d}
+.demo-chips .mode.offline[aria-pressed="true"],.demo-chips .mode.error[aria-pressed="true"],.demo-chips .mode.broken[aria-pressed="true"]{background:#fecaca;border-color:#ef4444;color:#7f1d1d}
 .demo-chips .mode.slow[aria-pressed="true"]{background:#fde68a;border-color:#eab308;color:#5b4300}
